@@ -49,7 +49,7 @@ export default function ShtickGuestStatus() {
         )}
 
         <div style={{ marginTop: 16 }}>
-          <Link to="/" className="gs-btn gs-btn-outline">← Back home</Link>
+          <Link to="/board" className="gs-btn gs-btn-outline">← Back home</Link>
         </div>
       </div>
     </div>

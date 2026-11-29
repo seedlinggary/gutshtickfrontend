@@ -9,6 +9,11 @@ import PinSomethingCard from '../PinSomethingCard';
 import { AdCard, useInThreadAds } from '../ads/AdSlot';
 import FreshnessBadge from '../utils/FreshnessBadge';
 import GetAlertsButton from '../alerts/GetAlertsButton';
+import { TACHLIS_SENIORITIES } from '../alerts/AlertFilterFields';
+import JobMarketStats from './JobMarketStats';
+import AutoTranslatedText from '../shared/AutoTranslatedText';
+
+const SENIORITY_LABELS = Object.fromEntries(TACHLIS_SENIORITIES.filter((s) => s.value).map((s) => [s.value, s.label]));
 import { siteUrl } from '../siteMode';
 import GuestContactFields from '../guest/GuestContactFields';
 import GuestSubmitSuccess from '../guest/GuestSubmitSuccess';
@@ -100,6 +105,11 @@ export function PostCard({ post }) {
               {post.category && (
                 <span style={{ fontSize: 13, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><Tag size={13} /> {post.category}</span>
               )}
+              {post.seniority && (
+                <span style={{ fontSize: 13, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  {SENIORITY_LABELS[post.seniority] || post.seniority}
+                </span>
+              )}
               {post.compensation && (
                 <span style={{ fontSize: 13, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><DollarSign size={13} /> {post.compensation}</span>
               )}
@@ -110,10 +120,12 @@ export function PostCard({ post }) {
             </span>
           </div>
 
-          <h3 className="shtick-caption" style={{ cursor: 'pointer', marginTop: 8 }}>{post.title}</h3>
+          <h3 className="shtick-caption" style={{ cursor: 'pointer', marginTop: 8 }}>
+            <AutoTranslatedText text={post.title} />
+          </h3>
           {preview && (
             <p style={{ color: 'var(--text, inherit)', margin: '6px 0 0', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
-              {preview}
+              <AutoTranslatedText text={preview} />
             </p>
           )}
 
@@ -410,13 +422,16 @@ export default function Tachlis({ autoCompose = false }) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [location, setLocation] = useState(() => searchParams.get('location') || '');
   const [category, setCategory] = useState(() => searchParams.get('category') || '');
+  const [seniority, setSeniority] = useState(() => searchParams.get('seniority') || '');
+  const [minPay, setMinPay] = useState(() => searchParams.get('min_pay') || '');
+  const [maxPay, setMaxPay] = useState(() => searchParams.get('max_pay') || '');
   const [remoteOnly, setRemoteOnly] = useState(() => searchParams.get('remote') === '1');
   const [hasPay, setHasPay] = useState(() => searchParams.get('has_pay') === '1');
   const [sort, setSort] = useState(() => searchParams.get('sort') || 'newest');
   const [locations, setLocations] = useState([]);
   const [categories, setCategories] = useState([]);
   const loggedIn = isLoggedIn();
-  const activeFilterCount = [location, category, remoteOnly, hasPay, sort !== 'newest'].filter(Boolean).length;
+  const activeFilterCount = [location, category, seniority, minPay, maxPay, remoteOnly, hasPay, sort !== 'newest'].filter(Boolean).length;
 
   useEffect(() => {
     apiRequest('GET', null, '/tachlis/locations')
@@ -452,14 +467,17 @@ export default function Tachlis({ autoCompose = false }) {
     if (debouncedSearch) next.set('q', debouncedSearch);
     if (location) next.set('location', location);
     if (category) next.set('category', category);
+    if (seniority) next.set('seniority', seniority);
+    if (minPay) next.set('min_pay', minPay);
+    if (maxPay) next.set('max_pay', maxPay);
     if (remoteOnly) next.set('remote', '1');
     if (hasPay) next.set('has_pay', '1');
     if (sort !== 'newest') next.set('sort', sort);
     setSearchParams(next, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [type, debouncedSearch, location, category, remoteOnly, hasPay, sort]);
+  }, [type, debouncedSearch, location, category, seniority, minPay, maxPay, remoteOnly, hasPay, sort]);
 
-  const load = useCallback((typeKey, pageNum, append, searchTerm, locationVal, categoryVal, remoteVal, hasPayVal, sortVal) => {
+  const load = useCallback((typeKey, pageNum, append, searchTerm, locationVal, categoryVal, seniorityVal, minPayVal, maxPayVal, remoteVal, hasPayVal, sortVal) => {
     if (append) setLoadingMore(true); else setLoading(true);
     setError(false);
     const params = new URLSearchParams({ page: pageNum });
@@ -467,6 +485,9 @@ export default function Tachlis({ autoCompose = false }) {
     if (searchTerm) params.set('q', searchTerm);
     if (locationVal) params.set('location', locationVal);
     if (categoryVal) params.set('category', categoryVal);
+    if (seniorityVal) params.set('seniority', seniorityVal);
+    if (minPayVal) params.set('min_pay', minPayVal);
+    if (maxPayVal) params.set('max_pay', maxPayVal);
     if (remoteVal) params.set('remote', '1');
     if (hasPayVal) params.set('has_pay', '1');
     if (sortVal && sortVal !== 'newest') params.set('sort', sortVal);
@@ -482,12 +503,15 @@ export default function Tachlis({ autoCompose = false }) {
   }, []);
 
   useEffect(() => {
-    load(type, 1, false, debouncedSearch, location, category, remoteOnly, hasPay, sort);
-  }, [type, debouncedSearch, location, category, remoteOnly, hasPay, sort, load]);
+    load(type, 1, false, debouncedSearch, location, category, seniority, minPay, maxPay, remoteOnly, hasPay, sort);
+  }, [type, debouncedSearch, location, category, seniority, minPay, maxPay, remoteOnly, hasPay, sort, load]);
 
   const clearFilters = () => {
     setLocation('');
     setCategory('');
+    setSeniority('');
+    setMinPay('');
+    setMaxPay('');
     setRemoteOnly(false);
     setHasPay(false);
     setSort('newest');
@@ -566,7 +590,8 @@ export default function Tachlis({ autoCompose = false }) {
               <GetAlertsButton
                 searchType="tachlis"
                 filters={{
-                  type, q: debouncedSearch, location, category,
+                  type, q: debouncedSearch, location, category, seniority,
+                  min_pay: minPay, max_pay: maxPay,
                   remote: remoteOnly ? '1' : '', has_pay: hasPay ? '1' : '',
                 }}
                 label={[TABS.find((t) => t.key === type)?.label !== 'All' ? TABS.find((t) => t.key === type)?.label : null, location || category]
@@ -596,6 +621,22 @@ export default function Tachlis({ autoCompose = false }) {
                 </select>
               </div>
               <div className="gs-field" style={{ margin: 0 }}>
+                <label className="gs-label">Seniority</label>
+                <select className="gs-input" style={{ minWidth: 150 }} value={seniority} onChange={(e) => setSeniority(e.target.value)}>
+                  {TACHLIS_SENIORITIES.map((s) => (
+                    <option key={s.value} value={s.value}>{s.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="gs-field" style={{ margin: 0 }}>
+                <label className="gs-label">Min pay</label>
+                <input type="number" className="gs-input" style={{ width: 100 }} value={minPay} onChange={(e) => setMinPay(e.target.value)} />
+              </div>
+              <div className="gs-field" style={{ margin: 0 }}>
+                <label className="gs-label">Max pay</label>
+                <input type="number" className="gs-input" style={{ width: 100 }} value={maxPay} onChange={(e) => setMaxPay(e.target.value)} />
+              </div>
+              <div className="gs-field" style={{ margin: 0 }}>
                 <label className="gs-label">Sort</label>
                 <select className="gs-input" style={{ minWidth: 150 }} value={sort} onChange={(e) => setSort(e.target.value)}>
                   <option value="newest">Newest first</option>
@@ -618,6 +659,8 @@ export default function Tachlis({ autoCompose = false }) {
             </div>
           )}
         </div>
+
+        <JobMarketStats />
 
         {loading && (
           <div className="gs-loading"><div className="gs-spinner" /> Loading…</div>
@@ -654,7 +697,7 @@ export default function Tachlis({ autoCompose = false }) {
           <div style={{ textAlign: 'center', paddingTop: 8, paddingBottom: 24 }}>
             <button
               className="gs-btn gs-btn-outline"
-              onClick={() => load(type, page + 1, true, debouncedSearch, location, category, remoteOnly, hasPay, sort)}
+              onClick={() => load(type, page + 1, true, debouncedSearch, location, category, seniority, minPay, maxPay, remoteOnly, hasPay, sort)}
               disabled={loadingMore}
             >
               {loadingMore ? 'Loading…' : 'Load more'}

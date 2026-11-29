@@ -1556,6 +1556,205 @@ iframe {
   .gs-board-hero { padding: 20px 18px; }
 }
 
+/* ── Welcome page (Welcome.js) -- the "/" homepage: the mission, how it
+   works, and a door into each of the five sub-sites plus this one's own
+   daily board. Built entirely from this site's existing tokens (warm
+   cream/orange + --font-serif) so it reads as the same site, just dressed
+   up for a first visit -- the sub-site cards are the one deliberate
+   exception, each tinted with THAT site's own real --accent (pulled
+   straight from business/estates/money/torah/news-theme.css) so the grid
+   itself previews the family's variety instead of flattening it. ── */
+.welcome-hero {
+  background: linear-gradient(135deg, #ffebdb 0%, #fff6ec 45%, #eaf8fa 100%);
+  padding: 56px 20px 48px;
+  text-align: center;
+}
+.welcome-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+}
+.welcome-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin: 16px 0 0;
+  line-height: 1.12;
+}
+.welcome-hero-title span { color: var(--accent-hover); }
+.welcome-hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 14px 0 0;
+  line-height: 1.65;
+}
+.welcome-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.welcome-section { padding: 48px 20px; }
+.welcome-section-sites { background: var(--surface-deep); }
+.welcome-section-promise { background: var(--surface); }
+.welcome-section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3.4vw, 28px);
+  text-align: center;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+.welcome-section-sub {
+  text-align: center;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+  font-size: 14.5px;
+}
+
+.welcome-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 28px;
+}
+.welcome-step {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 26px 20px 22px;
+  text-align: center;
+}
+.welcome-step-num {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted-faint);
+}
+.welcome-step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-deep);
+  color: var(--accent-hover);
+  margin-bottom: 12px;
+}
+.welcome-step h3 { font-size: 16px; margin: 0 0 8px; color: var(--text); }
+.welcome-step p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin: 0; }
+
+.welcome-site-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.welcome-site-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  cursor: pointer;
+  transition: box-shadow var(--transition), transform var(--transition);
+  font-family: inherit;
+}
+.welcome-site-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.welcome-site-card:disabled { cursor: default; opacity: 0.7; transform: none; }
+.welcome-site-card-estates { border-left-color: #15332c; }
+.welcome-site-card-money { border-left-color: #142433; }
+.welcome-site-card-business { border-left-color: #12192c; }
+.welcome-site-card-news { border-left-color: #1c1a19; }
+.welcome-site-card-torah { border-left-color: #241b3a; }
+.welcome-site-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-deep);
+  color: var(--accent-hover);
+}
+.welcome-site-copy { flex: 1; min-width: 0; }
+.welcome-site-tagline {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-hover);
+}
+.welcome-site-copy h3 { font-size: 16.5px; margin: 4px 0 6px; color: var(--text); }
+.welcome-site-copy p { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0; }
+.welcome-site-go {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-hover);
+  white-space: nowrap;
+  align-self: center;
+}
+
+.welcome-promise-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.welcome-promise-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.welcome-promise-list li svg { flex-shrink: 0; color: var(--success); margin-top: 3px; }
+.welcome-closing-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+@media (max-width: 780px) {
+  .welcome-steps { grid-template-columns: 1fr; }
+  .welcome-site-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .welcome-hero { padding: 44px 16px 36px; }
+  .welcome-section { padding: 36px 16px; }
+  .welcome-site-card { flex-wrap: wrap; }
+  .welcome-site-go { margin-left: 54px; }
+}
+
 /* ── "Get alerts" CTA (GetAlertsButton.js) -- deliberately NOT themed off
    --accent/--text like .gs-btn-outline, which goes dark-on-dark the moment
    it's dropped onto a dark hero (e.g. Estates' .est-masthead gradient --

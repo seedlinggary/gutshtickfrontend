@@ -20,6 +20,13 @@ export const TACHLIS_TYPES = [
   { value: 'job', label: 'Jobs only' },
   { value: 'resume', label: 'Resumes only' },
 ];
+export const TACHLIS_SENIORITIES = [
+  { value: '', label: 'Any seniority' },
+  { value: 'entry', label: 'Entry level' },
+  { value: 'mid', label: 'Mid level' },
+  { value: 'senior', label: 'Senior' },
+  { value: 'lead', label: 'Lead / Director' },
+];
 
 export function defaultLabel(searchType, f) {
   if (searchType === 'estates') {
@@ -110,6 +117,16 @@ export default function AlertFilterFields({ searchType, filters, onChange }) {
           {TACHLIS_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
         </select>
       </div>
+      <div className="gs-field" style={{ flex: '1 1 150px' }}>
+        {/* The only free-text way to express something like "development
+            jobs" as a saved alert -- Category below is a controlled,
+            exact-match list (job_classifier.py's fixed taxonomy), which
+            can never cover every way someone might describe what they're
+            looking for. Maps straight to _apply_post_filters' own `q`,
+            the same substring search the live board's search box uses. */}
+        <label className="gs-label">Keyword</label>
+        <input className="gs-input" value={filters.q || ''} onChange={set('q')} placeholder="e.g. development" />
+      </div>
       <div className="gs-field" style={{ flex: '1 1 130px' }}>
         <label className="gs-label">Location</label>
         <select className="gs-select" value={filters.location || ''} onChange={set('location')}>
@@ -123,6 +140,20 @@ export default function AlertFilterFields({ searchType, filters, onChange }) {
           <option value="">Any category</option>
           {categories.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
+      </div>
+      <div className="gs-field" style={{ flex: '1 1 130px' }}>
+        <label className="gs-label">Seniority</label>
+        <select className="gs-select" value={filters.seniority || ''} onChange={set('seniority')}>
+          {TACHLIS_SENIORITIES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+        </select>
+      </div>
+      <div className="gs-field" style={{ flex: '1 1 90px' }}>
+        <label className="gs-label">Min pay</label>
+        <input type="number" className="gs-input" value={filters.min_pay || ''} onChange={set('min_pay')} />
+      </div>
+      <div className="gs-field" style={{ flex: '1 1 90px' }}>
+        <label className="gs-label">Max pay</label>
+        <input type="number" className="gs-input" value={filters.max_pay || ''} onChange={set('max_pay')} />
       </div>
       <div className="gs-field" style={{ display: 'flex', gap: 14, alignItems: 'center', paddingTop: 22 }}>
         <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13 }}>

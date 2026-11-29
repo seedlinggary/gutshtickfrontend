@@ -53,6 +53,7 @@ class PageErrorBoundary extends React.Component {
   }
 }
 import Home from './Home';
+import Welcome from './Welcome';
 import About from './About';
 import Contact from './Contact';
 import NotFound from './NotFound';
@@ -271,7 +272,8 @@ function App() {
                 site.routes.map((r) => <Route key={r.path} path={r.path} element={r.element} />)
               ) : (
                 <>
-                  <Route path="/" element={<Home />} />
+                  <Route path="/" element={<Welcome />} />
+                  <Route path="/board" element={<Home />} />
                   <Route path="/feed/:category_id" element={<Home />} />
                   <Route path="/post/:id" element={<PostPage />} />
 

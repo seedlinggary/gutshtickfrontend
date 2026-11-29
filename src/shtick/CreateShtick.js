@@ -80,7 +80,7 @@ const CreateShtick = () => {
       const created = await apiRequest('POST', payload, loggedIn ? '/shtick' : '/shtick/guest');
       if (loggedIn) {
         setSuccess(true);
-        setTimeout(() => navigate('/'), 1500);
+        setTimeout(() => navigate('/board'), 1500);
       } else {
         setGuestResult(created);
       }
@@ -101,7 +101,7 @@ const CreateShtick = () => {
               manageUrl={`${window.location.origin}/guest/shtick/${guestResult.guest_manage_token}`}
               guestEmail={guestEmail.trim()}
             />
-            <Link to="/" className="gs-btn gs-btn-outline" style={{ marginTop: 16 }}>← Back home</Link>
+            <Link to="/board" className="gs-btn gs-btn-outline" style={{ marginTop: 16 }}>← Back home</Link>
           </div>
         </div>
       </div>

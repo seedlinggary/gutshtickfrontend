@@ -91,7 +91,7 @@ const Footer = () => {
               {brand ? brand.name : <>Gut <span>Shtick</span></>}
             </div>
             <p className="gs-footer-tagline">
-              {brand ? brand.tagline : "Curated content worth your time. No noise, just the good stuff."}
+              {brand ? brand.tagline : "The WhatsApp groups, sorted -- a home, a living, and a community, all in one place."}
             </p>
           </div>
 
@@ -105,7 +105,7 @@ const Footer = () => {
           ) : (
             <div>
               <div className="gs-footer-col-title">Navigate</div>
-              <button className="gs-footer-link" onClick={() => go("/")}>Home</button>
+              <button className="gs-footer-link" onClick={() => go("/board")}>Home</button>
               <button className="gs-footer-link" onClick={() => goToFeed("/feed/all", "all")}>All Posts</button>
               {email && (
                 <button className="gs-footer-link" onClick={() => goToFeed("/feed/liked", "liked")}>

@@ -83,7 +83,7 @@ function AppNavbar() {
         </button>
         <div className={`navbar-collapse${mobileOpen ? ' show' : ''}`}>
           <ul className="navbar-nav navbar-nav-start">
-            <li className="nav-item"><button className="nav-link" onClick={() => go('/')}>Home</button></li>
+            <li className="nav-item"><button className="nav-link" onClick={() => go('/board')}>Board</button></li>
             <li className="nav-item"><button className="nav-link" onClick={() => go('/about')}>About</button></li>
 
             <li className="nav-item dropdown" ref={feedRef}>

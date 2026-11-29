@@ -16,6 +16,11 @@ const EMPTY = {
   bedrooms: '', bathrooms: '', size_value: '', size_unit: 'sqft',
   is_agent: false,
   contact_name: '', contact_email: '', contact_phone: '', contact_whatsapp: '', contact_link: '',
+  // Not a visible form field -- set automatically from pasteText the
+  // moment a WhatsApp post is parsed (see parseFromPaste below), so the
+  // raw source wording is preserved and shown on the listing page even
+  // after the AI has cleaned it up into title/description/etc.
+  original_message: '',
 };
 
 const LEASE_PERIODS = ['night', 'week', 'month'];
@@ -59,6 +64,7 @@ export default function ListingForm() {
           contact_name: l.contact_name || '', contact_email: l.contact_email || '',
           contact_phone: l.contact_phone || '', contact_whatsapp: l.contact_whatsapp || '',
           contact_link: l.contact_link || '',
+          original_message: l.original_message || '',
         });
         setPhotos(l.photos || []);
       })
@@ -91,6 +97,7 @@ export default function ListingForm() {
         contact_whatsapp: draft.contact_whatsapp || f.contact_whatsapp,
         contact_email: draft.contact_email || f.contact_email,
         contact_link: draft.contact_link || f.contact_link,
+        original_message: pasteText,
       }));
       setPasteOpen(false);
     } catch (e) {

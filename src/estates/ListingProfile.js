@@ -151,6 +151,21 @@ export default function ListingProfile() {
 
         {listing.description && <p dir="auto" style={{ lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{listing.description}</p>}
 
+        {listing.original_message && (
+          <div className="est-original-message" style={{ margin: '4px 0 16px' }}>
+            <p dir="auto" style={{ lineHeight: 1.6, whiteSpace: 'pre-wrap', fontSize: 13, color: 'var(--muted)' }}>
+              {listing.original_message}
+            </p>
+            {listing.source_posted_at && (
+              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '6px 0 0' }}>
+                {new Date(listing.source_posted_at).toLocaleString(undefined, {
+                  year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+                })}
+              </p>
+            )}
+          </div>
+        )}
+
         {listing.is_own_listing && listing.expires_at && (
           <div className={`est-expiry-note${listing.is_expired ? ' expired' : ''}`}>
             {listing.is_expired

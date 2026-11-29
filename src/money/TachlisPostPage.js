@@ -8,6 +8,7 @@ import { TypeBadge, BusinessPostBadge } from './Tachlis';
 import CompensationEquivalent from './CompensationEquivalent';
 import timeAgo from '../utils/timeAgo';
 import GetAlertsButton from '../alerts/GetAlertsButton';
+import AutoTranslatedText from '../shared/AutoTranslatedText';
 
 const TITLE_MAX = 150;
 
@@ -241,8 +242,12 @@ export default function TachlisPostPage() {
                   </form>
                 ) : (
                   <>
-                    <h1 className="shtick-caption" style={{ fontSize: 24 }}>{post.title}</h1>
-                    <p style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, margin: '10px 0 0' }}>{post.body}</p>
+                    <h1 className="shtick-caption" style={{ fontSize: 24 }}>
+                      <AutoTranslatedText text={post.title} />
+                    </h1>
+                    <p style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, margin: '10px 0 0' }}>
+                      <AutoTranslatedText text={post.body} />
+                    </p>
 
                     <div className="gs-card" style={{ marginTop: 16, background: 'var(--bg)' }}>
                       <div className="gs-card-body">

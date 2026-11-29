@@ -630,7 +630,7 @@ const Profile = () => {
         {tab === 'giveaways' && <MyGiveaways />}
 
         <div className="auth-footer">
-          <Link to="/">Back to feed</Link>
+          <Link to="/board">Back to feed</Link>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ const NotFound = () => {
       <p className="not-found-sub">
         The page you're looking for doesn't exist or has been moved.
       </p>
-      <Link to="/" className="gs-btn gs-btn-dark">
+      <Link to="/board" className="gs-btn gs-btn-dark">
         Back to the feed
       </Link>
     </div>

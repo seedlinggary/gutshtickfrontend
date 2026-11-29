@@ -32,7 +32,7 @@ export default function PostPage() {
           <div className="gs-empty">
             <div className="gs-empty-icon"><AlertCircle size={26} /></div>
             <p>This post isn't available — it may have been removed.</p>
-            <Link to="/" className="gs-btn gs-btn-outline gs-btn-sm" style={{ marginTop: 12 }}>Back to feed</Link>
+            <Link to="/board" className="gs-btn gs-btn-outline gs-btn-sm" style={{ marginTop: 12 }}>Back to feed</Link>
           </div>
         )}
         {!loading && message && <ShowMessage message={message} />}
