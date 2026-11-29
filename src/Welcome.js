@@ -27,14 +27,14 @@ const WELCOME_SITES = [
     icon: HomeIcon,
     name: 'Gut Estates',
     tagline: 'A place to live',
-    description: 'Homes for rent and for sale, gathered every morning from dozens of community WhatsApp groups, cleaned up and made searchable in one place.',
+    description: 'Every home for rent or for sale across the community, in one searchable place.',
   },
   {
     id: 'money',
     icon: Briefcase,
     name: 'Gut Money',
     tagline: 'A way to earn',
-    description: 'Real jobs shared in real community groups, in Israel and the US, with the duplicates removed so one opening is one listing, not five.',
+    description: 'Real jobs from across the community, in Israel and the US, in one place.',
   },
   {
     id: 'business',
@@ -62,18 +62,18 @@ const WELCOME_SITES = [
 const HOW_IT_WORKS = [
   {
     icon: MessageCircleHeart,
-    title: 'The groups talk all day',
-    text: "Homes, jobs, announcements -- the community already shares all of it. In forty different WhatsApp groups, at every hour, in whatever language it comes in.",
+    title: 'One place for everything',
+    text: "Homes, jobs, businesses, news, and more -- all in one place, instead of a dozen different ones.",
   },
   {
     icon: Sparkles,
-    title: 'We gather and clean it up',
-    text: 'Every morning, Gut goes through that chaos -- removes the duplicates, fixes the formatting, and sorts it into the right place.',
+    title: 'Fresh, every day',
+    text: 'A new board every morning, so what you see is what\'s actually happening right now.',
   },
   {
     icon: Send,
-    title: 'It comes to you, one way',
-    text: "One login, one search, one place to look -- across homes, jobs, businesses, news and more. No more sitting in forty groups to not miss the one post that matters.",
+    title: 'In your language',
+    text: "Read it however you're comfortable -- one login, one search, everything translated automatically.",
   },
 ];
 
@@ -101,11 +101,10 @@ export default function Welcome() {
         <div className="gs-container welcome-hero-inner">
           <span className="gs-board-hero-eyebrow"><Sun size={13} /> One family of sites</span>
           <h1 className="welcome-hero-title">
-            The WhatsApp groups, <span>sorted.</span>
+            Everything the community shares, <span>in one place.</span>
           </h1>
           <p className="welcome-hero-sub">
-            Gut helps families find a home and make a living -- by gathering the community's own
-            WhatsApp chaos, cleaning it up, and sending it back to you in one place, in your language.
+            Gut helps families find a home and make a living -- everything in one place, in your language.
           </p>
           <div className="welcome-hero-actions">
             <button type="button" className="gs-btn gs-btn-primary" onClick={() => navigate('/board')}>
@@ -118,7 +117,7 @@ export default function Welcome() {
 
       <section className="welcome-section">
         <div className="gs-container">
-          <h2 className="welcome-section-title">How the chaos becomes something useful</h2>
+          <h2 className="welcome-section-title">Why families use Gut</h2>
           <div className="welcome-steps">
             {HOW_IT_WORKS.map((step, i) => {
               const StepIcon = step.icon;
@@ -174,7 +173,7 @@ export default function Welcome() {
         <div className="gs-container">
           <h2 className="welcome-section-title">Our promise</h2>
           <ul className="welcome-promise-list">
-            <li><Check size={16} /> Every listing and job from the groups, duplicates removed, readable in your own language.</li>
+            <li><Check size={16} /> Every listing and job, readable in your own language.</li>
             <li><Check size={16} /> Every post shows when it was really posted -- dead ones expire instead of lingering.</li>
             <li><Check size={16} /> Set up alerts once, and let Gut come find you instead of the other way around.</li>
           </ul>

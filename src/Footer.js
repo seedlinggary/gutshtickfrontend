@@ -91,7 +91,7 @@ const Footer = () => {
               {brand ? brand.name : <>Gut <span>Shtick</span></>}
             </div>
             <p className="gs-footer-tagline">
-              {brand ? brand.tagline : "The WhatsApp groups, sorted -- a home, a living, and a community, all in one place."}
+              {brand ? brand.tagline : "Everything you need -- a home, a living, and a community, all in one place."}
             </p>
           </div>
 
