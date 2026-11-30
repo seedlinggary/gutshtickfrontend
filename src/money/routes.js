@@ -13,6 +13,7 @@ const Tachlis         = lazy(() => import('./Tachlis'));
 const TachlisPostPage = lazy(() => import('./TachlisPostPage'));
 const AreaPage        = lazy(() => import('./AreaPage'));
 const MyPosts         = lazy(() => import('./MyPosts'));
+const MyMatches       = lazy(() => import('./MyMatches'));
 const Talent          = lazy(() => import('./Talent'));
 const TachlisGuestManage = lazy(() => import('./TachlisGuestManage'));
 
@@ -35,6 +36,7 @@ export default [
   { path: '/tachlis/post/:id', element: <TachlisPostPage /> },
   { path: '/tachlis/areas/:areaSlug', element: <AreaPage /> },
   { path: '/my-tachlis-posts', element: <RequireAuth check={isLoggedIn}><MyPosts /></RequireAuth> },
+  { path: '/my-matches', element: <RequireAuth check={isLoggedIn}><MyMatches /></RequireAuth> },
   { path: '/tachlis/talent', element: <Talent /> },
   { path: '/still-available/confirm/:token', element: <StillAvailableConfirm apiPrefix="/tachlis" /> },
   { path: '/guest/tachlis/:token', element: <TachlisGuestManage /> },

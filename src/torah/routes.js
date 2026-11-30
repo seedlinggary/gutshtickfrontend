@@ -12,6 +12,7 @@ const MyPosts      = lazy(() => import('./MyPosts'));
 const Zmanim       = lazy(() => import('./Zmanim'));
 const Sources      = lazy(() => import('./Sources'));
 const Prayers      = lazy(() => import('./Prayers'));
+const Pamphlets    = lazy(() => import('./Pamphlets'));
 const MySheets     = lazy(() => import('./sheets/MySheets'));
 const PublicSheets = lazy(() => import('./sheets/PublicSheets'));
 const SheetView    = lazy(() => import('./sheets/SheetView'));
@@ -31,6 +32,7 @@ export default [
   { path: '/zmanim', element: <Zmanim /> },
   { path: '/sources', element: <Sources /> },
   { path: '/prayers', element: <Prayers /> },
+  { path: '/pamphlets', element: <Pamphlets /> },
   { path: '/sheets', element: <RequireAuth check={isLoggedIn}><MySheets /></RequireAuth> },
   { path: '/sheets/public', element: <PublicSheets /> },
   { path: '/sheets/:sheetId', element: <SheetView /> },

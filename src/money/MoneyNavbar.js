@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Calculator, LineChart, PiggyBank, BookOpen, Briefcase, Plus, User, Settings, Plug, ShieldCheck, LogOut, ChevronDown, Bell, Inbox, Users,
+  Calculator, LineChart, PiggyBank, BookOpen, Briefcase, Plus, User, Settings, Plug, ShieldCheck, LogOut, ChevronDown, Bell, Inbox, Users, Sparkles,
 } from 'lucide-react';
 import { getEmail, isAdmin, isSuperAdmin, clearAuth } from '../auth';
 import NotificationBell from '../NotificationBell';
@@ -73,6 +73,7 @@ export default function MoneyNavbar() {
                   </button>
                   {accountOpen && (
                     <ul className="dropdown-menu dropdown-menu-end">
+                      <li><button className="dropdown-item" onClick={() => go('/my-matches')}><Sparkles size={14} /> My Matches</button></li>
                       <li><button className="dropdown-item" onClick={() => go('/alerts')}><Bell size={14} /> My Alerts</button></li>
                       <li><button className="dropdown-item" onClick={() => go('/my-feed')}><Inbox size={14} /> My Feed</button></li>
                       <li><button className="dropdown-item" onClick={() => go('/my-tachlis-posts')}><Briefcase size={14} /> My Job Board Posts</button></li>

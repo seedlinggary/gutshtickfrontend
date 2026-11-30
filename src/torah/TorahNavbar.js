@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  BookOpen, Sunrise, Library, Scroll, ScrollText, User, Plus, Settings, Plug, ShieldCheck, LogOut, ChevronDown,
+  BookOpen, Sunrise, Library, Scroll, ScrollText, Printer, User, Plus, Settings, Plug, ShieldCheck, LogOut, ChevronDown,
 } from 'lucide-react';
 import { getEmail, isAdmin, isSuperAdmin, clearAuth } from '../auth';
 import NotificationBell from '../NotificationBell';
@@ -53,6 +53,7 @@ export default function TorahNavbar() {
             <li className="nav-item"><button className="nav-link" onClick={() => go('/sources')}><Library size={15} /> Sources</button></li>
             <li className="nav-item"><button className="nav-link" onClick={() => go('/prayers')}><Scroll size={15} /> Prayers</button></li>
             <li className="nav-item"><button className="nav-link" onClick={() => go('/sheets')}><ScrollText size={15} /> Source Sheets</button></li>
+            <li className="nav-item"><button className="nav-link" onClick={() => go('/pamphlets')}><Printer size={15} /> Pamphlets</button></li>
           </ul>
           <ul className="navbar-nav navbar-nav-end">
             <li className="nav-item nav-item-search"><GlobalSearchBar /></li>
